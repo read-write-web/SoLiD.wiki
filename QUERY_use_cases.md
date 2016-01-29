@@ -2,13 +2,17 @@ This is a wiki page to document use cases where having the server support QUERY 
 
 # Use Cases
 
-## Speed up and strengthen data display
+## Speed up data display and resilience
 
 In order to build a dynamic application that consumes data, it will often help if the browser only downloads the data it needs to build the display. This would also protect the client from downloading large files when perhaps only a couple of relations are important for its display.
 
 Ideally a browser supporting this would cache the partial data downloaded and know when it needs to fetch more.
 
 motto: Query is to `GET` what `PATCH` is to `PUT` - an optimisation technique
+
+## finding application workspaces
+
+If every application creates its workspace in a special container, then every application can describe itself in that container. But with LDP currently it is not clear how an application reaching the workspaces directory can find out what LDPC belongs to it (for example if it somehow lost that info). Currently a client would have to step through every container to find the information about it. A Query could allow this to happen quickly on the server.
 
 # Verbs
 
