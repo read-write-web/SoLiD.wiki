@@ -18,10 +18,11 @@ If every application creates its workspace in a special container, then every ap
 
 ## QUERY
 
+[Proposed HTTP SEARCH method](https://lists.w3.org/Archives/Public/ietf-http-wg/2015AprJun/0152.html) by the LDP group in April to the HTTP mailing list.
 
 ## GET + Body
 
-
+This possibility was discussed [on the IETF HTTP mailing list](https://lists.w3.org/Archives/Public/ietf-http-wg/2015AprJun/0262.html).
 
 # Query Languages
 
