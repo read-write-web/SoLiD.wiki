@@ -1,0 +1,1 @@
+This is a wiki page to document use cases where having the server support QUERY may be helpful. See [issue-46](https://github.com/solid/solid/issues/46).
