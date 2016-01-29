@@ -26,6 +26,8 @@ Other methods would be:
 
 [Proposed HTTP SEARCH method](https://lists.w3.org/Archives/Public/ietf-http-wg/2015AprJun/0152.html) by the LDP group in April to the HTTP mailing list.
 
+Implemented by [rww-play](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions#sparql-queries) but only currently for one LDPR (it does not search the content of an LDPC)
+
 ## GET + Body
 
 This possibility was discussed [on the IETF HTTP mailing list](https://lists.w3.org/Archives/Public/ietf-http-wg/2015AprJun/0262.html).
