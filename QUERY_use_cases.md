@@ -16,7 +16,7 @@ If every application creates its workspace in a special container, then every ap
 
 # Verbs
 
-## QUERY
+## SEARCH
 
 [Proposed HTTP SEARCH method](https://lists.w3.org/Archives/Public/ietf-http-wg/2015AprJun/0152.html) by the LDP group in April to the HTTP mailing list.
 
@@ -30,6 +30,13 @@ List different languages and their pros and cons for different use cases.
 
 ## SPARQL Query 
 
+The advantage is that this is specified,
+On the other hand it is a powerful language difficult to implement from scratch.
+
 ### Limited to one graph
 
 Rww-play implements [QUERY](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions#sparql-queries) supporting SPARQL on one graph only in order to speed up request, though to be really useful it would require the CORS proxy to also support such a QUERY.
+
+### Description and content of container
+
+It is easy to see how contents of an LDPC map to subgraphs of an LDP Container.
