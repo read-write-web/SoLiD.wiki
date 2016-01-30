@@ -1,1 +1,3 @@
-Welcome to the solid wiki!
+This is Solid!
+
+[[GSoC 2016]]
