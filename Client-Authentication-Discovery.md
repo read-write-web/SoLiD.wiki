@@ -11,7 +11,7 @@ The current LDP spec left authentication out of bounds. So as a result it is not
 
 Authentication adds the following problem: 
 * should the server show what methods a resource is *able* to deal with no matter how the client is authenticated? 
-* or should the server show those methods a resource will allow given the credentials provided by the user at that point in time?
+* or should the server show those methods a resource *will* allow given the credentials provided by the user at that point in time?
 
 Some things to take into account:
 * Server/client ease: Clearly it would be easiest for the client if it could just rely on the `Allow` header to work out what methods it is allowed to use to interact with that resource. On the other hand it is a lot more work for the server to calculate for each request what the client is allowed to do on that resource as authenticated. Arguably that may be something that can be optimised, but it would be important to calculate the cost.
