@@ -1,7 +1,7 @@
 How does a client find out which methods it is allowed to use, and which methods it could use to authenticate?
 There are a number of pieces to this problem, some of which have not been clearly resolved yet.
 
-## 1. `Allow` Headers
+## `Allow` Headers
 
 The LDP Spec requires (please verify) that the server specify for each resource what methods are allowed on that resource in the `Allow` header.
  * for `OPTIONS` see [LDP spec, section 4.2.8.1](https://www.w3.org/TR/ldp/#ldpr-resource)
