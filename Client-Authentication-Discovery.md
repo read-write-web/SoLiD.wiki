@@ -23,6 +23,17 @@ Some things to take into account:
 So the second way for the client to work out what it is allowed to do on is for the client to follow the `rel=acl` link header and read that file to calculate all its options, the same way the server does it. 
 The ACL need not be publicly visible in all circumstances for this to work. If a set of resources is only visible to members of a company the acl resource need only be visible to them too. Usually though an ACL will describe restrictions over and above those able to view the ACL. If showing any information about the ACL is a problem then the fallback position is the previous section of using the `Allow` headers only.
 
+Here is an ACL that allows one user to edit all files in a domain, and everybody to read all acls in that domain:
+
+```Turtle
+[] acl:accessToClass [ acl:regex "https://(\\w+\\.)?localhost:8443/.*[.]acl" ];
+   acl:mode acl:Read;
+   acl:agentClass foaf:Agent .
+[] acl:accessToClass [ acl:regex "https://(\\w+\\.)?localhost:8443/.*" ];
+   acl:mode acl:Write, acl:Read;
+   acl:agent <card#me> .
+```
+
 Having the client use Web Access Control files can be very powerful. It would allow one to solve the [NASCAR problem](http://indiewebcamp.com/NASCAR_problem) for example, since the client could use the ACL file to calculate what groups of people it belongs to that are allowed to use a specific method, eg `POST`, and in combination with a `WWW-Authenticate` header field (though this is only available in a 401) to work out what identities it would be worth using to access the resource in question, given a list of identities available to the client. (see [issue 54 on Nascar](https://github.com/solid/solid-spec/issues/54) in solid-spec)
 
 This requires the client to reason about ACL files, but that type of library need only be written once to be used by all applications.
