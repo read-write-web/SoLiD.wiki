@@ -43,7 +43,7 @@ On the other hand it is a powerful language difficult to implement from scratch.
 
 ### Limited to one graph
 
-Rww-play implements [QUERY](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions#sparql-queries) supporting SPARQL on one graph only in order to speed up request, though to be really useful it would require the CORS proxy to also support such a QUERY.
+Rww-play implements [SEARCH](https://github.com/read-write-web/rww-play/wiki/Curl-Interactions#sparql-queries) supporting SPARQL on one graph only in order to speed up request, though to be really useful it would require the CORS proxy to also support such a QUERY.
 
 ### Description and content of container
 
