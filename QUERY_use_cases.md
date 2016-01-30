@@ -1,0 +1,1 @@
+Renamed to [Query use cases](https://github.com/solid/solid/wiki/Query-use-cases)
