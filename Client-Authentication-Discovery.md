@@ -23,7 +23,8 @@ Some things to take into account:
 So the second way for the client to work out what it is allowed to do on is for the client to follow the `rel=acl` link header and read that file to calculate all its options, the same way the server does it. 
 The ACL need not be publicly visible in all circumstances for this to work. If a set of resources is only visible to members of a company the acl resource need only be visible to them too. Usually though an ACL will describe restrictions over and above those able to view the ACL. If showing any information about the ACL is a problem then the fallback position is the previous section of using the `Allow` headers only.
 
-Here is an ACL that allows one user to edit all files in a domain, and everybody to read all acls in that domain:
+Here is an ACL that allows one user to edit all files in a domain, and everybody to read all acls in that domain.
+Any resource that wishes to follow that acl need only `wac:include` it.
 
 ```Turtle
 [] acl:accessToClass [ acl:regex "https://(\\w+\\.)?localhost:8443/.*[.]acl" ];
