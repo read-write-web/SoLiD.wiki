@@ -37,7 +37,7 @@ the following that would allow one to define the class of all acls on a server:
    acl:agentClass foaf:Agent .
 ```
 
-This does lead one to the question as to how the client can know what the set of all acls on a server are.
+This does lead one to the question as to how the client can know what the set of all acls on a server are, given that each server can have a different name for them.
 This may be something the server could make available in a `.well-know` space describing the server, by naming the resource.
 
 ```Turtle
