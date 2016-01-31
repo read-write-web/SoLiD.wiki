@@ -21,7 +21,8 @@ But if the application runs in a different browser it will then need to start th
 
 # Protocol Sequence
 
-Here is an initial idea of how this should work.
+Here is an initial idea of how this should work. Please provide feedback!!
+The ontologies are currently very likely wrong, and other things may have already been decided.
 
 ### Save Key
 
