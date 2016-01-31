@@ -8,10 +8,10 @@ This use case comes in two stages:
 
 ### A. Save Key
 
-1) find the LDPC workspace (from the foaf profile) where each application can create its storage LDPC
-2) create  an LDPC there which it can control
-3) initially just place its public key in there so that it can authenticate as that app to that workspace
-4) Be able to set the ACLs there for the app, so that for example only apps from that origin when used by that user are able to change the key there.
+1. find the LDPC workspace (from the foaf profile) where each application can create its storage LDPC
+2. create  an LDPC there which it can control
+3. initially just place its public key in there so that it can authenticate as that app to that workspace
+4. Be able to set the ACLs there for the app, so that for example only apps from that origin when used by that user are able to change the key there.
 
 I imagine that the application as running in that browser will be able to remember its storage space by saving the key in IndexDB.
 
@@ -56,11 +56,13 @@ The content of either would be minimally along the lines of this:
     cert:exponent 65537 ;
     cert:modulus "DAB9D1E941F6F85A0863169D0DB632...."^^xsd:hexBinary .
 ``` 
+                 
+4) assuming the application is published at the origin `https://rww-foaf.github.io/` 
 
 And the ACL for the all content in </apps/rww-foaf/> would be  
 
 ```Turtle
-[] acl:accessToClass [ acl:regex "https://joe.solid.example/apps/.*" ];  
+[] acl:accessToClass [ acl:regex "https://joe.solid.example/apps/.*[.]acl" ];  
    acl:mode acl:Read; 
    acl:agentClass foaf:Agent .
 [] acl:accessToClass [ acl:regex "https://joe.solid.example/apps/.*" ];  
@@ -68,5 +70,4 @@ And the ACL for the all content in </apps/rww-foaf/> would be
    acl:agent <instance#> .
 ```
 
-                 
-4) assuming the application is published at the origin https://rww-foaf.github.io/ 
+Note: because cert:key is inverse functional this would mean that if I added the same key to my WebIDProfile that would entail that the application and I would be identical. Would it therefore be better to make cert:key not inverse functional? That may lead to other problems (which ones?) and if so would there be other ways to answer that.
