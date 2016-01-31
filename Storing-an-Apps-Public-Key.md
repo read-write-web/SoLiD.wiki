@@ -39,7 +39,7 @@ Two options:
 
 
 3) To create the application instance file, we have two options as above:
- 1. `POST` to </apps/rww-foaf/> with Slug "key"
+ 1. `POST` to </apps/rww-foaf/> with Slug "instance"
  2. `PUT` to </apps/rww-foaf/instance> (pending resolution of [issue 37](https://github.com/solid/solid/issues/37))
 The content of either would be minimally along the lines of this:
 
@@ -60,8 +60,13 @@ The content of either would be minimally along the lines of this:
 And the ACL for the all content in </apps/rww-foaf/> would be  
 
 ```Turtle
-
+[] acl:accessToClass [ acl:regex "https://joe.solid.example/apps/.*" ];  
+   acl:mode acl:Read; 
+   acl:agentClass foaf:Agent .
+[] acl:accessToClass [ acl:regex "https://joe.solid.example/apps/.*" ];  
+   acl:mode acl:Write; 
+   acl:agent <instance#> .
 ```
-``` 
+
                  
 4) assuming the application is published at the origin https://rww-foaf.github.io/ 
