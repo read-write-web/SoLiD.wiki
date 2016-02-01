@@ -18,10 +18,6 @@ This should not stop one. Regexes are already standardised by the W3C in RDF via
 
 The advantage of such a pattern language is that it allows the pattern to be relative to a resource, and so to be written out even for a client that does not know the full url of the resource.
 
-_Note_: In the examples below I'll use the well known and overly powerful regexes, as these are well defined, and leave the creation of a simpler pattern language for later.
-
-The best way to work out what the simplest language required for regexes in ACLs would be is to document a number of use cases.
-
 # Use cases
 
 
@@ -30,7 +26,7 @@ The best way to work out what the simplest language required for regexes in ACLs
 To set access control rules on all resources on a server one could use the following regexp:
 
 ```Turtle
-[] acl:accessToClass [ acl:regex "https://jack.example/.*" ];
+[] acl:accessToClass [ acl:urlPattern [ acl:base </>; acl:match "**" ]];
    acl:mode acl:Write, acl:Read;
    acl:agent <card#me> .
 ```
@@ -43,7 +39,7 @@ An example given in  [issue 51: Do we need wac:Control](https://github.com/solid
 the following that would allow one to define the class of all acls on a server:
 
 ```Turtle
-[] acl:accessToClass [ acl:regex "https://jack.example/.*[.]acl" ];
+[] acl:accessToClass [ acl:urlPattern [ acl:base </>; acl:match "**.acl" ]];
    acl:mode acl:Read;
    acl:agentClass foaf:Agent .
 ```
@@ -54,8 +50,7 @@ One answer would be that the server somehow make available in a [.well-known](ht
 
 ```Turtle
 <#acls> a AclGroup;
-    forOrigin <https://jack.example>;
-    acl:regex "https://jack.example/.*[.]acl" .
+    acl:urlPattern [ acl:base </>; acl:match "**.acl" ] .
 ```
 
 But it would be great if one could find a way to do the same without resorting to `.well-known` files.
