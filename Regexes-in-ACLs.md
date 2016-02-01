@@ -131,7 +131,5 @@ To allow all files to be readable and writeable by the owner in this folder and 
 assuming of course the user's WebID is `</card#i>` .
 Note again that the `acl:urlPattern` gives a class that is larger than the class of resources for which this is true, as the only resources for which that rule is valid are those whose acls link to the acl in which this is written.
 
-
-
 The advantage of such a pattern language is that it allows the pattern to be relative to a resource, and so to be written out even for a client that does not know the full url of the resource.
  
