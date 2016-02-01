@@ -7,7 +7,7 @@ The problems with full regexes are:
 * different languages have different implementations of regexes
 * they can but turing complete I am told
 
-This should not stop one. Regexes are already standardised by the W3C in RDF via the [POWDER spec](https://www.w3.org/TR/powder-dr/), which also provided simpler less powerful vocabularies to enable use cases that did not require the full regex power. So one could invent a simple regular expression based on globbing such as "/*" for all resources in a Folder, or "/**" for all resources in a folder and sub-folders.
+This should not stop one. Regexes are already standardised by the W3C in RDF via the [POWDER spec](https://www.w3.org/TR/powder-dr/), which also provided simpler less powerful vocabularies to enable use cases that did not require the full regex power. So one could invent a simple regular expression based on globbing such as `"/*"` for all resources in a folder, or `"/**"` for all resources in a folder and sub-folders. In the examples below I'll use the well known and overly powerful regexes, and leave the creation of a simpler globbing language for later.
 
 The best way to work out what the simplest language required for regexes in ACLs would be is to document a number of use cases.
 
