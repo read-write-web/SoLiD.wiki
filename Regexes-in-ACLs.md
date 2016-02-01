@@ -67,7 +67,7 @@ On creation of a new resource eg, by `POST`ing some content to `</container/>` w
 
 in the created resource's acl.
 
-## Pros
+### Pros
 
  * If somone wants to change the all the resources that have a certain default, they can do so just by changing `<default.acl>`.
  * If someone wants a particular resource to not have the defaults, they can just remove the `wac:include` triple.
@@ -76,7 +76,7 @@ in the created resource's acl.
  * Is monotonic
  * client and server verification mechanisms follow the same discovery process
 
-## Cons
+### Cons
 
 * verifying an ACL will often require fetching one new default acl, but that is local so it should be very fast.
 * this does require some form of regular expression (e.g. a simple version based on globbing) as the `wac:include`ed `default.acl` needs to make statements about sets of resources such as
@@ -85,5 +85,6 @@ in the created resource's acl.
    acl:mode acl:Read;
    acl:agentClass foaf:Agent .
 ```
-* It does mean that some acls will not actually be true of all files specified in the regular expression, as they are only valid if the resource's acl includes them using `wac:include`. Perhaps there is a way of thinking of the `acl:regex` relation in way that does not make this false. Perhaps it should be read as defining a subclass of resources that fit the given pattern.
+### Issue 
 
+It does mean that on a naive reading of `wac:regex` some acls will not actually be true of all files specified in the regular expression, as they are only valid if the resource's acl includes them using `wac:include`. Perhaps there is a way of thinking of the `acl:regex` relation in way that does not create such false statements. Perhaps it should be read as defining the subclass of resources that fit the given pattern _and_ that are linked to via a set of `wac:include`s to the resource that contains them.
