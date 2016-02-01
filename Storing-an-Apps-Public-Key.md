@@ -56,7 +56,7 @@ The content of either would be minimally along the lines of this:
                  
 4) assuming the application is published at the origin `https://rww-foaf.github.io/` 
 
-And the ACL for the all content in </apps/rww-foaf/> would be  
+And the ACL for the all content in `</apps/rww-foaf/>` would be  
 
 ```Turtle
 @prefix acl: <http://www.w3.org/ns/auth/acl#> . 
