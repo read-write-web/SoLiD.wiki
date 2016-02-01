@@ -48,14 +48,17 @@ the following that would allow one to define the class of all acls on a server:
    acl:agentClass foaf:Agent .
 ```
 
-This does lead one to the question as to how the client can know what the set of all acls on a server are, given that each server can have a different name for them.
-This may be something the server could make available in a [.well-known](https://tools.ietf.org/html/rfc5785) space describing the server, by naming the resource. But it would be good to see if one can do without.
+This does lead one to the question as to how the client can know what the set of all acls on a server are, given that each server can have a different name for them. The use case for this would be if say the client wants to make all acls world readable.
+
+One answer would be that the server somehow make available in a [.well-known](https://tools.ietf.org/html/rfc5785) the group of all acls like this:
 
 ```Turtle
 <#acls> a AclGroup;
     forOrigin <https://jack.example>;
     acl:regex "https://jack.example/.*[.]acl" .
 ```
+
+But it would be great if one could find a way to do the same without resorting to `.well-known` files.
 
 # Algorithm
 
