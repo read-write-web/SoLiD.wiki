@@ -45,3 +45,45 @@ This may be something the server could make available in a `.well-know` space de
     forOrigin <https://jack.example>;
     acl:regex "https://jack.example/.*[.]acl" .
 ```
+
+# Algorithm
+
+Any resource `<doc>`'s acl link relation (given by the http header `Link: <doc.acl>; rel="acl"`) specifies the acl starting point for that resource. This must be the case as that is the only way a client can find out about an acl for a resource. The client and the server must therefore start from that acl and follow any [wac:include](http://www.w3.org/ns/auth/acl#include) relations which should be logically mergeable monotonically to create the complete acl for that resource. Given that these mergers happen monotonically the server can stop at any moment it finds an acl that gives the user permission, in the knowledge that any other acl included cannot undo the statement added.
+Note: if it can be shown that ACLs can be inconsistent, then a SoLiD server may want to check the consistency of these acls before allowing a write to succeed.
+
+Given the above, here is one way for a container to deal with defaults for new resources that works by reference using a  relation `wac:defaultInclude` that points from an acl file to another one that will be included by default in any new resource created.
+
+This would work like this. Consider an `ldp:Container` named `</container/>`'s whose acl file `</container/.acl>`  includes the statement
+
+```Turtle
+<.> wac:defaultInclude <default.acl> .
+```
+
+On creation of a new resource eg, by `POST`ing some content to `</container/>` with Slug "cat", thereby creating a new resource `</container/cat>` and the associated `</container/cat.acl>` the server on finding the above wac:defaultInclude statement in the container's acl will add the statement:
+
+```
+<> wac:include <default.acl> .
+```
+
+in the created resource's acl.
+
+## Pros
+
+ * If somone wants to change the all the resources that have a certain default, they can do so just by changing `<default.acl>`.
+ * If someone wants a particular resource to not have the defaults, they can just remove the `wac:include` triple.
+ * Reduces storage requirements
+ * Is very maintainable
+ * Is monotonic
+ * client and server verification mechanisms follow the same discovery process
+
+## Cons
+
+* verifying an ACL will often require fetching one new default acl, but that is local so it should be very fast.
+* this does require some form of regular expression (e.g. a simple version based on globbing) as the `wac:include`ed `default.acl` needs to make statements about sets of resources such as
+```Turtle
+ [] acl:accessToClass [ acl:regex "https://jack.example/.*[.]acl" ];
+   acl:mode acl:Read;
+   acl:agentClass foaf:Agent .
+```
+* It does mean that some acls will not actually be true of all files specified in the regular expression, as they are only valid if the resource's acl includes them using `wac:include`. Perhaps there is a way of thinking of the `acl:regex` relation in way that does not make this false. Perhaps it should be read as defining a subclass of resources that fit the given pattern.
+
