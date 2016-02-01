@@ -35,13 +35,13 @@ The ontologies are currently very likely wrong, and other things may have alread
 
 2) Create App container.
 Two options:
- 1. `POST` to </apps/> with `Slug` header "rww-foaf"
- 2. `PUT` to </apps/rww-foaf/> with correct headers (pending resolution of [issue 37](https://github.com/solid/solid/issues/37))
+ 1. `POST` to `</apps/>` with `Slug` header "rww-foaf"
+ 2. `PUT` to `</apps/rww-foaf/>` with correct headers (pending resolution of [issue 37](https://github.com/solid/solid/issues/37))
 
 
 3) To create the application instance file, we have two options as above:
- 1. `POST` to </apps/rww-foaf/> with Slug "key"
- 2. `PUT` to </apps/rww-foaf/key> (pending resolution of [issue 37](https://github.com/solid/solid/issues/37))
+ 1. `POST` to `</apps/rww-foaf/>` with Slug "key"
+ 2. `PUT` to `</apps/rww-foaf/key>` (pending resolution of [issue 37](https://github.com/solid/solid/issues/37))
 The content of either would be minimally along the lines of this:
 
 ```Turtle
