@@ -4,6 +4,7 @@ Describing groups of resources using regexes is very powerful and it can be usef
 
 The problems with full regexes are:
 
+* one needs to know the full url of the resource to create such regexes
 * different languages have different implementations of regexes
 * they can be turing complete 
 
