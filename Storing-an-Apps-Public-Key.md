@@ -70,7 +70,8 @@ And the ACL for the all content in `</apps/rww-foaf/>` would be
            ]. 
 ```
 
-related issues: 
+# Related Issues
+ 
 * see [issue 53: wac:origin](https://github.com/solid/solid/issues/53) 
 * instead of regexes it seems using `defaultForNew` may be better. See
  * [discussion on gitter at 8pm on Sunday 31 Jan 2016](https://gitter.im/solid/chat?at=56ae6a306b6468374a0a9ce0)
