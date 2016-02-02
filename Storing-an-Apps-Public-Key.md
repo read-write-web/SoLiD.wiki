@@ -73,6 +73,7 @@ And the ACL for the all content in `</apps/rww-foaf/>` would be
 # Related Issues
  
 * see [issue 53: wac:origin](https://github.com/solid/solid/issues/53) 
+* [issue 52 of solid spec on Http-Signatures](https://github.com/solid/solid-spec/issues/52)
 * instead of regexes it seems using `defaultForNew` may be better. See
  * [discussion on gitter at 8pm on Sunday 31 Jan 2016](https://gitter.im/solid/chat?at=56ae6a306b6468374a0a9ce0)
  * [issue 33: Name "defaultForNew" doesn't agree with semantics](https://github.com/solid/solid/issues/33)
