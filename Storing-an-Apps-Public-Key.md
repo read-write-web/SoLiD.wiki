@@ -1,5 +1,5 @@
 Discussion at [Issue 47](https://github.com/solid/solid/issues/47) and on gitter.
-Also see the links to other issues at the end of this document.
+Also see the links to [related issues](https://github.com/solid/solid/wiki/Storing-an-Apps-Public-Key#related-issues) section at the end of this document.
 
 # Use Case
 
