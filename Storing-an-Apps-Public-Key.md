@@ -1,4 +1,5 @@
 Discussion at [Issue 47](https://github.com/solid/solid/issues/47) and on gitter.
+Also see [Issue 53: acl:origin](https://github.com/solid/solid/issues/53)
 
 # Use Case
 
@@ -61,10 +62,12 @@ And the ACL for the all content in `</apps/rww-foaf/>` would be
 ```Turtle
 @prefix acl: <http://www.w3.org/ns/auth/acl#> . 
 
-[] acl:accessToClass [ acl:regex "https://joe.solid.example/apps/.*" ];  
+[] acl:accessToClass [ acl:urlPattern [ acl:base <.>; acl:match "**" ];  
    acl:mode acl:Write; 
-   acl:agent [ cert:key <key#>;
-               wac:origin <https://rww-foaf.github.io/> ]. 
+   acl:agent [ acl:JSUserAgent; 
+               acl:user [ cert:key <key#> ];
+               acl:origin <https://rww-foaf.github.io/> 
+           ]. 
 ```
 
 related issues: 
@@ -73,4 +76,5 @@ related issues:
  * [discussion on gitter at 8pm on Sunday 31 Jan 2016](https://gitter.im/solid/chat?at=56ae6a306b6468374a0a9ce0)
  * [issue 33: Name "defaultForNew" doesn't agree with semantics](https://github.com/solid/solid/issues/33)
  * [acl inheritance page on solid-spec](https://github.com/solid/solid-spec/blob/master/acl-inheritance.md)
+ * for a defence of [Regexes in ACLs](https://github.com/solid/solid/wiki/Regexes-in-ACLs)
  
