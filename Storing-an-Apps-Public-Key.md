@@ -30,20 +30,48 @@ The ontologies are currently very likely used wrong, and other things may have a
 ## Part A: Saving the Key
 
 
-1) find ldpc "workspace" by following `ws:storage` link in webid profile. If it contains something like this:
+### 1 find workspace
+
+Find ldpc "workspace" by following `ws:storage` link in webid profile. If it contains something like this:
 
 ```Turtle
 @prefix ws: <https://www.w3.org/ns/pim/space#> .
 <#me> ws:storage </apps/> .
 ```
 
-2) Create App container.
+#### Questions
+
+1. Is ws:storage the correct relation here? 
+  * If not do we have correct one?
+  * Do we have to create one?
+
+### 2. Create App container.
+
 Two options:
  1. `POST` to `</apps/>` with `Slug` header "rww-foaf"
  2. `PUT` to `</apps/rww-foaf/>` with correct headers (pending resolution of [issue 37](https://github.com/solid/solid/issues/37))
 
+#### Questions
 
-3) To create the application instance file, we have two options as above:
+ 1. How does an app decide on a name for the LDPC so that it is both humanly readable and does not clash with other existing ones? 
+  * One answer may be to name each LDPC after the origin of the app
+    * If so it cannot be up to the client to name the application. It must be the server that does it, and so this requires a special LDPC type that has this property. 
+      * con: We want to avoid usually having to implement server specific behavior such as this)
+    * This would require one to think about how enforceable this actually is. Setting the Origin of an application is easy in HTTP. If the user does authenticate with WebID then one would have a guarantee at least
+that the browser set this up correctly.
+  * Another option is just to let the client choose a short name and then require it to describe itself.
+    * Perhaps the description can be via reference to a description at the origin's location.
+ 2. How does the application check that it has not already created a space for itself?
+  * If the container is named after the origin of the app, then this is quite easy.
+  * If the container has a short name then a document with the descriptions of the apps has to be searched.
+    * If there is one such document that all apps use, then it is easy for one application to overwrite through bad code or maliciously the information of another application.
+    * If each container has its own document then the previous issue does not arise, but the problem of searching through a potentially large list of containers could be problematic. 
+      * Unless a `SEARCH` type functionality is made available. See [Issue 46: Document Query Use Cases](https://github.com/solid/solid/issues/46) 
+      * Unless each LDPC is visible only to the origins that made them, which would be enabled by a container that followed [Issue 29: Current Container Listing mechanism does not support hidden resource use case](https://github.com/solid/solid/issues/29). 
+
+### 3. Create key doc
+
+To create the application instance file, we have two options as above:
  1. `POST` to `</apps/rww-foaf/>` with Slug "key"
  2. `PUT` to `</apps/rww-foaf/key>` (pending resolution of [issue 37](https://github.com/solid/solid/issues/37))
 The content of either would be minimally along the lines of this:
@@ -60,9 +88,11 @@ The content of either would be minimally along the lines of this:
 
 This is actually all that is needed to authenticate with HTTP Signatures as that only requires the URL of a key.
                  
-4) assuming the application is published at the origin `https://rww-foaf.github.io/` 
+### 4. Set ACL for Key
 
-And the ACL for the all content in `</apps/rww-foaf/>` would be  
+Assuming the application is published at the origin `https://rww-foaf.github.io/` 
+
+The ACL for the all content in `</apps/rww-foaf/>` would be  
 
 ```Turtle
 @prefix acl: <http://www.w3.org/ns/auth/acl#> . 
