@@ -23,6 +23,8 @@ Later if the same application runs in a different browser it will then need to s
 
 # Protocol Sequence
 
+## Part A: Saving the Key
+
 Here is an initial idea of how this should work. __Please provide feedback__!!
 The ontologies are currently very likely used wrong, and other things may have already been decided elsewhere that I (bblfish) am not aware of.
 
@@ -72,6 +74,8 @@ And the ACL for the all content in `</apps/rww-foaf/>` would be
                acl:origin <https://rww-foaf.github.io/> 
            ]. 
 ```
+
+## B. Re-discovery
 
 # Related Issues
  
