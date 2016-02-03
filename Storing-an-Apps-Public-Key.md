@@ -23,12 +23,12 @@ Later if the same application runs in a different browser it will then need to s
 
 # Protocol Sequence
 
-## Part A: Saving the Key
-
 Here is an initial idea of how this should work. __Please provide feedback__!!
 The ontologies are currently very likely used wrong, and other things may have already been decided elsewhere that I (bblfish) am not aware of.
 
-### Save Key
+
+## Part A: Saving the Key
+
 
 1) find ldpc "workspace" by following `ws:storage` link in webid profile. If it contains something like this:
 
