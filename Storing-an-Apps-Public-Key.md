@@ -56,7 +56,7 @@ Two options:
  1. How does an app decide on a name for the LDPC so that it is both humanly readable and does not clash with other existing ones? 
   * One answer may be to name each LDPC after the origin of the app
     * If so it cannot be up to the client to name the application. It must be the server that does it, and so this requires a special LDPC type that has this property. 
-      * con: We want to avoid usually having to implement server specific behavior such as this)
+      * con: We want to avoid usually having to implement server specific behavior such as this.
     * This would require one to think about how enforceable this actually is. Setting the Origin of an application is easy in HTTP. If the user does authenticate with WebID then one would have a guarantee at least
 that the browser set this up correctly.
   * Another option is just to let the client choose a short name and then require it to describe itself.
@@ -68,6 +68,14 @@ that the browser set this up correctly.
     * If each container has its own document then the previous issue does not arise, but the problem of searching through a potentially large list of containers could be problematic. 
       * Unless a `SEARCH` type functionality is made available. See [Issue 46: Document Query Use Cases](https://github.com/solid/solid/issues/46) 
       * Unless each LDPC is visible only to the origins that made them, which would be enabled by a container that followed [Issue 29: Current Container Listing mechanism does not support hidden resource use case](https://github.com/solid/solid/issues/29). 
+ 3. How do we make sure not everyone can write to the container?
+  One could do this by setting a write restriction on the Container to only allow the user to Write there.
+```Turtle
+   [] acl:accessTo <.>; 
+      acl:mode acl:Read, acl:Write;  
+      acl:agent <card#i> .
+```
+  Other authentication protocols could be listed, or assumed by the description of `<card#i>`, say if it lists an OpenId and the server allows openId authentication too (using `WWW-Authenticate: OpenID` if that exists)
 
 ### 3. Create key doc
 
