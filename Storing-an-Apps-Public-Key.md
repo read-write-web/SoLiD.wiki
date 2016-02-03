@@ -53,7 +53,8 @@ Two options:
 
 #### Questions
 
- 1. How does an app decide on a name for the LDPC so that it is both humanly readable and does not clash with other existing ones? 
+##### 1. How does an app decide on a name for the LDPC?
+ One wants that it be both humanly readable and does not clash with other existing ones? 
   * One answer may be to name each LDPC after the origin of the app
     * If so it cannot be up to the client to name the application. It must be the server that does it, and so this requires a special LDPC type that has this property. 
       * con: We want to avoid usually having to implement server specific behavior such as this.
@@ -61,14 +62,17 @@ Two options:
 that the browser set this up correctly.
   * Another option is just to let the client choose a short name and then require it to describe itself.
     * Perhaps the description can be via reference to a description at the origin's location.
- 2. How does the application check that it has not already created a space for itself?
+ 
+##### 2. How does the application check that it has not already created a space for itself?
+
   * If the container is named after the origin of the app, then this is quite easy.
   * If the container has a short name then a document with the descriptions of the apps has to be searched.
     * If there is one such document that all apps use, then it is easy for one application to overwrite through bad code or maliciously the information of another application.
     * If each container has its own document then the previous issue does not arise, but the problem of searching through a potentially large list of containers could be problematic. 
       * Unless a `SEARCH` type functionality is made available. See [Issue 46: Document Query Use Cases](https://github.com/solid/solid/issues/46) 
       * Unless each LDPC is visible only to the origins that made them, which would be enabled by a container that followed [Issue 29: Current Container Listing mechanism does not support hidden resource use case](https://github.com/solid/solid/issues/29). 
- 3. How do we make sure not everyone can write to the container?
+
+##### 3. How do we make sure not everyone can write to the container?
   One could do this by setting a write restriction on the Container to only allow the user to Write there.
 ```Turtle
    [] acl:accessTo <.>; 
@@ -76,14 +80,16 @@ that the browser set this up correctly.
       acl:agent <card#i> .
 ```
   Other authentication protocols could be listed, or assumed by the description of `<card#i>`, say if it lists an OpenId and the server allows openId authentication too (using `WWW-Authenticate: OpenID` if that exists)
- 4. How does one specify the ACLs of the newly created resource? 
+ 
+##### 4. How does one specify the ACLs of the newly created resource? 
+
   * The Default could be that the user identified by the WebID can read/write to the resource. This would allow any application to write to the space though, so the application should right after creation edit the ACL of the contained elements and restrict those to be readable only by the application as described by [issue 53: acl:origin](https://github.com/solid/solid/issues/53):
 ```Turtle
   [] acl:accessTo <.>;
      acl:mode acl:Read, acl:Write;
      acl:agent [ a acl:JSUserAgent;
                 acl:origin <https://apps.rww.io/>;
-                acl:user <https://joe.example/card#i> ] .
+                acl:user </card#i> ] .
 ```
  * to specify the default one may use (note that none of these actually allows one to specify the `acl:origin` as that would be different for each caller)
    * defaultForNew: [issue 33](https://github.com/solid/solid/issues/33)
