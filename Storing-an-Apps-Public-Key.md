@@ -76,6 +76,19 @@ that the browser set this up correctly.
       acl:agent <card#i> .
 ```
   Other authentication protocols could be listed, or assumed by the description of `<card#i>`, say if it lists an OpenId and the server allows openId authentication too (using `WWW-Authenticate: OpenID` if that exists)
+ 4. How does one specify the ACLs of the newly created resource? 
+  * The Default could be that the user identified by the WebID can read/write to the resource. This would allow any application to write to the space though, so the application should right after creation edit the ACL of the contained elements and restrict those to be readable only by the application as described by [issue 53: acl:origin](https://github.com/solid/solid/issues/53):
+```Turtle
+  [] acl:accessTo <.>;
+     acl:mode acl:Read, acl:Write;
+     acl:agent [ a acl:JSUserAgent;
+                acl:origin <https://apps.rww.io/>;
+                acl:user <https://joe.example/card#i> ] .
+```
+ * to specify the default one may use (note that none of these actually allows one to specify the `acl:origin` as that would be different for each caller)
+   * defaultForNew: [issue 33](https://github.com/solid/solid/issues/33)
+   * wac:include: [Discussed in Regexes and ACLs](https://github.com/solid/solid/wiki/Regexes-in-ACLs#algorithm)
+  
 
 ### 3. Create key doc
 
