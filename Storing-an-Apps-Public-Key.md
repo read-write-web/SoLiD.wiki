@@ -7,17 +7,17 @@ I have a simple foaf browser/editor app that can produce a public key using the 
 
 The application should perhaps also recognise if it has published a key in a different browser and try to tie them together somehow. This may be done by tying the key to the WebID.
 
-# Protocols Options
+# Index
 
 There are a number of ways of doing this which are not exclusive:
 
-* P1: Publish the key in a public space (perhaps using a distributed hash table protocol)
-* P2: Place the key in a specialised ([In](https://www.w3.org/TR/ldp/#ldpic)[direct](https://www.w3.org/TR/ldp/#ldpdc) Container that also adds the link from the webid to the key 
-* P3: Create a Container for the application in the user's application space and save the key there
+* [P1](#p1-publish-key-in-public-space): Publish the key in a public space (perhaps using a distributed hash table protocol)
+* [P2](#p2-place-the-key-in-a-specialised): Place the key in a specialised ([In](https://www.w3.org/TR/ldp/#ldpic)[direct](https://www.w3.org/TR/ldp/#ldpdc) Container that also adds the link from the webid to the key 
+* [P3](#p3-create-key-doc): Create a Container for the application in the user's application space and save the key there
 
 Below we consider some advantages and limitations of these options:
 
-## P1. Publish key in public space
+# P1. Publish key in public space
 
 The public space could be some specialised LDP container that accepts only public keys, or a Distributed Hashtable such as:
 * DigitalBazaar's [A Decentralized Hashtable for the Web](http://opencreds.org/specs/source/webdht/)
@@ -38,7 +38,7 @@ Questions:
 * The container may need to specify that it limits itself to specific public keys perhaps using [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
 
 
-## P2. Create a specialised (In)Direct Container
+# P2. Create a specialised (In)Direct Container
 
 See [Indirect](https://www.w3.org/TR/ldp/#ldpic) and [direct Container](https://www.w3.org/TR/ldp/#ldpdc) Container in LDP spec.
 
@@ -72,7 +72,7 @@ It would create a new resource in the container and return the link for the reso
 <#me> cert:key </keys/key20#> .
 ```
 
-Advantages: 
+## Advantages: 
 * very simple to use
 * Easy Linking to WebID: A specialised InDirect container would allow the application to add the key to the WebID profile whilst publishing the link without the application being given any special rights to the WebID profile.
 * security: the app that is allowed to POST to the `</keys/>` container may not have rights to edit the profile. The profile may have the following ACL, only allowing one application to edit it:
@@ -97,30 +97,19 @@ Whereas the `</keys/>` LDPC would have the ACL, allowing any app to create new r
 
 (we don't want any app to edit the resource itself, to change the meaning of what is posted there).
 
-Considerations:
+## Considerations:
 * As the LDPC has to be on the same server as the profile (so that the server can update the profile) this has less strong privacy features as publishing in a public space
 * Requires an (In)direct Container
 
-Questions/Todo:
+## Questions/Todo:
 * One would need a specific relation to point to such a container (as in previous section) as in P1
 * The container may need to specify that it limits itself to specific public keys perhaps using [SHACL: Shapes and Constraints Language](https://www.w3.org/TR/2016/WD-shacl-20160128/) as in P1
 * Use of (In)Direct containers is still quite new:
   * How are they set up? Presumably they can only be set up by an actor able to write to the resource that may have relations added to it...
 * how would one indicate from the `<card>` resource that it can be written to by other agents via the indirect container? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource. (  That may require one to think of (In)Direct Containers as Actors, and give them rights in the ACL, but very specific rights that depend on their type. )
 
-## P3: Publishing key in user's application container
 
-Here the application needs to find the user's storage space or create it and save the key there.
-
-Advantages:
-* The application very likely needs to have a storage space to keep preferences for the application, so this needs to be covered in any case
-* The storage space can be limited by the user for that app (would need a vocabulary)
-* The application can organise that space as it wishes, so there is no need to restrict what it puts there
-
-Considerations:
-* How does the application add the relation to the key from the WebID if it desires to do so? (Without the user giving the application the right to override all information in the profile?)
-
-# Protocol 3: Saving the key to the application's space
+# P3: Saving the key to the application's space
 
 I start with this one because the two others have the following initial inconveniences:
 * P1 may require a public space to publish keys (though it could use the same relation as P2)
@@ -129,8 +118,19 @@ I start with this one because the two others have the following initial inconven
 * P2 requires a direct or indirect container, which I have not yet implemented
 * P2 does not give much additional privacy 
 
+Here the application needs to find the user's storage space or create it and save the key there.
+
+## Advantages:
+* The application very likely needs to have a storage space to keep preferences for the application, so this needs to be covered in any case
+* The storage space can be limited by the user for that app (would need a vocabulary)
+* The application can organise that space as it wishes, so there is no need to restrict what it puts there
+
+## Considerations:
+* How does the application add the relation to the key from the WebID if it desires to do so? (Without the user giving the application the right to override all information in the profile?)
 Here is an initial idea of how this should work. __Please provide feedback__!!
 The ontologies are currently very likely used wrong, and other things may have already been decided elsewhere that I (bblfish) am not aware of.
+
+## Sequence
 
 ### 1 find workspace
 
@@ -234,7 +234,6 @@ The ACL for the all content in `</apps/rww-foaf/>` would be
            ]. 
 ```
 
-## B. Re-discovery
 
 # Related Issues
  
