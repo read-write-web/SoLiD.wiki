@@ -72,9 +72,31 @@ It would create a new resource in the container and return the link for the reso
 <#me> cert:key </keys/key20#> .
 ```
 
+
+
 Advantages: 
 * very simple to use
 * Easy Linking to WebID: A specialised InDirect container would allow the application to add the key to the WebID profile whilst publishing the link without the application being given any special rights to the WebID profile.
+* security: the app that is allowed to POST to the `</key/>` container may not have rights to edit the profile. The profile may have the following ACL, only allowing one application to edit it:
+
+```Turtle
+[] acl:agent [ a acl:JSUserAgent;
+                acl:origin <https://ProfileEditor.rww.io/>;
+                acl:user <card#me>
+              ];
+   acl:mode acl:Read, acl:Write;
+   acl:accessTo <card> .
+```
+
+Whereas the `</key/>` LDPC would have the ACL, allowing any app to create new resources in it.
+
+```Turtle
+[] acl:agent <card#me>;              
+   acl:mode acl:Read, acl:Append;
+   acl:accessTo </key/> .
+```
+
+(we don't want any app to edit the resource itself, to change the meaning of what is posted there).
 
 Considerations:
 * As the LDPC has to be on the same server as the profile (so that the server can update the profile) this has less strong privacy features as publishing in a public space
