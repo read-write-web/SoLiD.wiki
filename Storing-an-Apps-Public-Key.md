@@ -72,8 +72,6 @@ It would create a new resource in the container and return the link for the reso
 <#me> cert:key </keys/key20#> .
 ```
 
-
-
 Advantages: 
 * very simple to use
 * Easy Linking to WebID: A specialised InDirect container would allow the application to add the key to the WebID profile whilst publishing the link without the application being given any special rights to the WebID profile.
@@ -81,9 +79,9 @@ Advantages:
 
 ```Turtle
 [] acl:agent [ a acl:JSUserAgent;
-                acl:origin <https://ProfileEditor.rww.io/>;
-                acl:user <card#me>
-              ];
+           acl:origin <https://ProfileEditor.rww.io/>;
+           acl:user <card#me>
+           ];
    acl:mode acl:Read, acl:Write;
    acl:accessTo <card> .
 ```
@@ -108,8 +106,7 @@ Questions/Todo:
 * The container may need to specify that it limits itself to specific public keys perhaps using [SHACL: Shapes and Constraints Language](https://www.w3.org/TR/2016/WD-shacl-20160128/) as in P1
 * Use of (In)Direct containers is still quite new:
   * How are they set up? Presumably they can only be set up by an actor able to write to the resource that may have relations added to it...
-* how would one indicate of the `<card>` resource that it can be written to by other agents via the indirect container? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource.
- 
+* how would one indicate from the `<card>` resource that it can be written to by other agents via the indirect container? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource. (  That may require one to think of (In)Direct Containers as Actors, and give them rights in the ACL, but very specific rights that depend on their type. )
 
 ## P3: Publishing key in user's application container
 
