@@ -173,6 +173,10 @@ As with P2 access to the container should be restricted to the webid owner.
 * Given that all keys published in this container belong to the user it is much easier to trace back each key to the user, so privacy will not be as strong as P1, when published on an anonymous server or in a Distributed Hash Table.
 * The container may need to specify that it limits itself POSTS to specific public keys using something like [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
 
+## Questions/Todo
+
+* Can such a pattern always replace the (In)Direct Containers?
+* What type of rule is the SPARQL rule expressed above? It seems to be a mixture of ontological reasoning and a rule about how to merge liked data expressed in different graphs and combined them into one.
 
 # P4. Saving the key to the application's space
 
