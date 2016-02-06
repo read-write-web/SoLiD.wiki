@@ -12,8 +12,9 @@ The application should perhaps also recognise if it has published a key in a dif
 There are a number of ways of doing this which are not exclusive:
 
 * [P1](#p1-publish-key-in-public-space): Publish the key in a public space (perhaps using a distributed hash table protocol)
-* [P2](#p2-create-a-specialised-indirect-container): Place the key in a specialised ([In](https://www.w3.org/TR/ldp/#ldpic)[direct](https://www.w3.org/TR/ldp/#ldpdc) Container that also adds the link from the webid to the key 
-* [P3](#p3-saving-the-key-to-the-applications-space): Create a Container for the application in the user's application space and save the key there
+* [P2](#p2-create-a-specialised-indirect-container): Place the key in a specialised ([In](https://www.w3.org/TR/ldp/#ldpic)[direct](https://www.w3.org/TR/ldp/#ldpdc) Container that also adds the link from the webid to the key)
+* [P3](): Place the key in a Specialised Basic Container
+* [P4](#p4-saving-the-key-to-the-applications-space): Create a Container for the application in the user's application space and save the key there
 
 Below we consider some advantages and limitations of these options:
 
@@ -100,6 +101,7 @@ Whereas the `</keys/>` LDPC would have the ACL, allowing any app to create new r
 ## Considerations:
 * As the LDPC has to be on the same server as the profile (so that the server can update the profile) this has less strong privacy features as publishing in a public space
 * Requires an (In)direct Container
+* The container will need to specify that it limits itself to specific public keys perhaps using [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
 
 ## Questions/Todo:
 * One would need a specific relation to point to such a container (as in previous section) as in P1
@@ -108,8 +110,69 @@ Whereas the `</keys/>` LDPC would have the ACL, allowing any app to create new r
   * How are they set up? Presumably they can only be set up by an actor able to write to the resource that may have relations added to it...
 * @dmitrizagidulin [asked on gitter](https://gitter.im/solid/chat?at=56b61b38a44cf16b6de0359c): "how would one indicate from the `<card>` resource that it can be written to by other agents via the indirect container"? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource. (  That may require one to think of (In)Direct Containers as Actors, and give them rights in the ACL, but very specific rights that depend on their type. )
 
+# P3: Place the key in a Specialised Basic Container
 
-# P3: Saving the key to the application's space
+This is similar to P2, but instead of having a Direct or Indirect Container we have a relation
+call it `solid:keyContainer` that points from the WebID to a container that contains only keys
+
+```Turtle
+<#me> solid:keyContainer </keys/> .
+```
+
+Such that whenever a key is posted to the container 
+
+```Turtle
+POST </keys/>
+Content-Type: text/turtle
+...
+
+<> foaf:primaryTopic <#> .
+<#> a cert:RSAPublicKey;
+    cert:exponent 65537 ;
+    rdfs:comment "KeyChain OSX laptop";
+    cert:modulus "DAB9D1E941F6F85A0863169D0DB6328D1D4A15A71DFFE3D4F4D08752A52FB1454D7358E4A5ECF3501E3924BC0252F3004B0BB21A0D6B64CA053F0FBCB5A54EC93EBE2DC9B91E4C432B827884C4CC2AD8A102B46D2A2017BF45D9D4C88A564D420234484A1B2E446DBB4CD438E79C2466CE310F327773A779D24ED7B60A05A618B984757B946D67BA79F2E064E6AED38BD6559CE7FC9502720823D56DB1C034099367D7DB27B6BDAFDA8CC48347133F4A14675F675FB484CE32DF66C11A3638FA84D5BE69B1A6F238115DEF9B0F79BB25C0CB7E4A39459A0829B1FD35C0D1DBDD60F9C679D89415ED7EA41EB02FBC016FC0E792CB9698C9F4DB842CDAD5B5F5C9"^^xsd:hexBinary .              
+```
+
+this creates a new resource e.g. `</keys/key12>` and adds the following to the `</keys/>` container
+
+```Turtle
+<> ldp:contains <key12> .
+```
+
+The meaning of `solid:keys` could be expressed by the following SPARQL rule:
+
+```
+CONSTRUCT {
+  ?id cert:key ?key .
+} WHERE {
+  ?id solid:keyContainer ?ldpc .
+
+  GRAPH ?ldpc {
+     ?ldpc ldp:contains ?ldpr .
+  }
+  GRAPH ?ldpr {
+     ?ldpr foaf:primaryTopic ?key .
+     ?key a cert:Key . #<-- this should be inferred 
+  }
+}
+```
+
+As with P2 access to the container should be restricted to the webid owner.
+
+## Advantages
+
+* As opposed to P2, this does not require (In)Direct Containers, and so
+ * Basic Containers are much more easy to implement than (In)Direct Containers
+ * the security issue mentioned in P2 does not apply
+* The user's profile can remain much cleaner, by having only one link to a container that holds all the keys 
+
+## Considerations
+
+* Given that all keys published in this container belong to the user it is much easier to trace back each key to the user, so privacy will not be as strong as P1, when published on an anonymous server or in a Distributed Hash Table.
+* The container may need to specify that it limits itself POSTS to specific public keys using something like [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
+
+
+# P4: Saving the key to the application's space
 
 I start with this one because the two others have the following initial inconveniences:
 * P1 may require a public space to publish keys (though it could use the same relation as P2)
