@@ -25,15 +25,15 @@ The public space could be some specialised LDP container that accepts only publi
 * [IPFS](https://ipfs.io/)
 * many others
 
-Advantages:
+### Advantages:
 * Bootstrapping: Given such a public space the advantage would be that the user could publish a public key without even needing to have his personal space. So this may be a good way to bootstrap the use of an application. 
 * Privacy: the advantage that there is no way to tie the key to any individual, as the appearance of the key somewhere will have no bearing on the possible identity of the user. Ie one won't be able to deduce from the key's being published at a domain, that the author of the domain is somehow related to the use of the key, if the key does not point to the user of course).
 
-Considerations:
+### Considerations:
 * spam: the public space has to be spam proof, as there would presumably be no authentication required to use it, and it could be filled in quickly. 
 * linking keys: If the user changes application he will have a lot of trouble finding his public key unless the public key is linked to from his WebID, or from the application space linked to from his WebID.
 
-Questions:
+### Questions:
 * How does the application then later link to the WebID profile without needing all rights to that document?
 * One would need a specific relation to point to such a container
 * The container may need to specify that it limits itself to specific public keys perhaps using [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
@@ -73,7 +73,7 @@ It would create a new resource in the container and return the link for the reso
 <#me> cert:key </keys/key20#> .
 ```
 
-## Advantages: 
+### Advantages: 
 * very simple to use
 * Easy Linking to WebID: A specialised InDirect container would allow the application to add the key to the WebID profile whilst publishing the link without the application being given any special rights to the WebID profile.
 * security: the app that is allowed to POST to the `</keys/>` container may not have rights to edit the profile. The profile may have the following ACL, only allowing one application to edit it:
@@ -98,12 +98,12 @@ Whereas the `</keys/>` LDPC would have the ACL, allowing any app to create new r
 
 (we don't want any app to edit the resource itself, to change the meaning of what is posted there).
 
-## Considerations:
+### Considerations:
 * As the LDPC has to be on the same server as the profile (so that the server can update the profile) this has less strong privacy features as publishing in a public space
 * Requires an (In)direct Container
 * The container will need to specify that it limits itself to specific public keys perhaps using [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
 
-## Questions/Todo:
+### Questions/Todo:
 * One would need a specific relation to point to such a container (as in previous section) as in P1
 * The container may need to specify that it limits itself to specific public keys perhaps using [SHACL: Shapes and Constraints Language](https://www.w3.org/TR/2016/WD-shacl-20160128/) as in P1
 * Use of (In)Direct containers is still quite new:
@@ -161,41 +161,42 @@ CONSTRUCT {
 
 As with P2 access to the container should be restricted to the webid owner.
 
-## Advantages
+### Advantages
 
 * As opposed to P2, this does not require (In)Direct Containers, and so
  * Basic Containers are much more easy to implement than (In)Direct Containers
  * the security issue mentioned in P2 does not apply
 * The user's profile can remain much cleaner, by having only one link to a container that holds all the keys 
 
-## Considerations
+### Considerations
 
 * Given that all keys published in this container belong to the user it is much easier to trace back each key to the user, so privacy will not be as strong as P1, when published on an anonymous server or in a Distributed Hash Table.
 * The container may need to specify that it limits itself POSTS to specific public keys using something like [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
 
-## Questions/Todo
+### Questions/Todo
 
 * Can such a pattern always replace the (In)Direct Containers?
 * What type of rule is the SPARQL rule expressed above? It seems to be a mixture of ontological reasoning and a rule about how to merge liked data expressed in different graphs and combined them into one.
 
 # P4. Saving the key to the application's space
 
-I start with this one because the two others have the following initial inconveniences:
+Here the application needs to find the user's storage space or create it and save the key there.
+
+### Advantages:
+* The application very likely needs to have a storage space to keep preferences for the application, so this needs to be covered in any case
+* The storage space can be limited by the user for that app (would need a vocabulary)
+* The application can organise that space as it wishes, so there is no need to restrict what it puts there
+
+### Considerations:
+* How does the application add the relation to the key from the WebID if it desires to do so? (Without the user giving the application the right to override all information in the profile?)
+
+### Comparative advantage 
+
 * P1 may require a public space to publish keys (though it could use the same relation as P2)
 * P1 may require implementing or working with a new DHT protocol
 * P1 & P2 potentially require a Shapes and Constraints language
 * P2 requires a direct or indirect container, which I have not yet implemented
 * P2 does not give much additional privacy 
-
-Here the application needs to find the user's storage space or create it and save the key there.
-
-## Advantages:
-* The application very likely needs to have a storage space to keep preferences for the application, so this needs to be covered in any case
-* The storage space can be limited by the user for that app (would need a vocabulary)
-* The application can organise that space as it wishes, so there is no need to restrict what it puts there
-
-## Considerations:
-* How does the application add the relation to the key from the WebID if it desires to do so? (Without the user giving the application the right to override all information in the profile?)
 
 ## Sequence
 
