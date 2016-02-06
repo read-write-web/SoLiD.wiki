@@ -3,7 +3,9 @@ Also see the links to [related issues](https://github.com/solid/solid/wiki/Stori
 
 # Use Case
 
-I have a simple foaf-browser application that can produce a public key using the JS WebSignature API and that can then be used to authenticate to the server using [Http-Signature](https://github.com/solid/solid-spec/issues/52) ((but this issue would be the same were I to use webid-rsa)). I can't really test it without saving the public key to the server. So I need a space for the application to save that key which can then identify the application/user.
+I have a simple foaf browser/editor app that can produce a public key using the JS WebSignature API and that can then be used to authenticate to the server using [Http-Signature](https://github.com/solid/solid-spec/issues/52) ((but this issue would be the same were I to use webid-rsa)). To test the HTTP-Signature authentication the public key must be saved in a public space.
+
+There is a second optional requirement which is to tie the key to the WebID.
 
 This use case comes in two stages:
 
@@ -21,20 +23,80 @@ The application running in that browser will be able to remember its storage spa
 
 Later if the same application runs in a different browser it will then need to start the procedure from scratch to find that storage space LDPC used by the previous browser. It will also need to be able to add a new key for that browser, and be given the same rights there as the app running in the first browser. How should that work?
 
-# Protocols
+# Protocols Options
 
-There are a number of ways of doing this:
+There are a number of ways of doing this which are not exclusive:
 
-1. Create a space for the application and save the key there
- Pros: the key is closely linked to the 
+* P1: Publish the key in a public space (perhaps using a distributed hash table protocol)
+* P2: Create a Container for the application in the user's application space and save the key there
+* P3: Place the key in a specialised (In)direct Container that also adds the link from the webid to the key 
 
+Below we consider some advantages and limitations of these options:
+
+## P1. Publish key in public space
+
+The public space could be some specialised LDP container that accepts only public keys, or a Distributed Hashtable such as:
+* DigitalBazaar's [A Decentralized Hashtable for the Web](http://opencreds.org/specs/source/webdht/)
+* [IPFS](https://ipfs.io/)
+* many others
+
+Advantages:
+* Bootstrapping: Given such a public space the advantage would be that the user could publish a public key without even needing to have his personal space. So this may be a good way to bootstrap the use of an application. 
+* Privacy: the advantage that there is no way to tie the key to any individual, as the appearance of the key somewhere will have no bearing on the possible identity of the user. Ie one won't be able to deduce from the key's being published at a domain, that the author of the domain is somehow related to the use of the key, if the key does not point to the user of course).
+
+Considerations:
+* spam: the public space has to be spam proof, as there would presumably be no authentication required to use it, and it could be filled in quickly. 
+* linking keys: If the user changes application he will have a lot of trouble finding his public key unless the public key is linked to from his WebID, or from the application space linked to from his WebID.
+
+Questions:
+* How does the application then later link to the WebID profile without needing all rights to that document?
+* One would need a specific relation to point to such a container
+* The container may need to specify that it limits itself to specific public keys perhaps using [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
+
+
+## P2. Create a specialised (In)Direct Container
+
+An LDP (In)direct Container's allow have side effects such as allowing new relations to be added elsewhere.
+
+Advantages: 
+* very simple to use
+* Easy Linking to WebID: A specialised InDirect container would allow the application to add the key to the WebID profile whilst publishing the link without the application being given any special rights to the WebID profile.
+
+Considerations:
+* As the LDPC has to be on the same server as the profile (so that the server can update the profile) this has less strong privacy features as publishing in a public space
+* Requires an (In)direct Container
+
+Questions/Todo:
+* One would need a specific relation to point to such a container (as in previous section) as in P1
+* The container may need to specify that it limits itself to specific public keys perhaps using [SHACL: Shapes and Constraints Language](https://www.w3.org/TR/2016/WD-shacl-20160128/) as in P1
+* Use of (In)Direct containers is still quite new:
+  * How are they set up? Presumably they can only be set up by an actor able to write to the resource that may have relations added to it...
+ 
+
+## P3: Publishing key in user's application container
+
+Here the application needs to find the user's storage space or create it and save the key there.
+
+Advantages:
+* The application very likely needs to have a storage space to keep preferences for the application, so this needs to be covered in any case
+* The storage space can be limited by the user for that app (would need a vocabulary)
+* The application can organise that space as it wishes, so there is no need to restrict what it puts there
+
+Considerations:
+* How does the application add the relation to the key from the WebID if it desires to do so? (Without the user giving the application the right to override all information in the profile?)
+
+
+# Protocol 3: Saving the key to the application's space
+
+I start with this one because the two others have the following initial inconveniences:
+* P1 may require a public space to publish keys (though it could use the same relation as P2)
+* P1 may require implementing or working with a new DHT protocol
+* P1 & P2 potentially require a Shapes and Constraints language
+* P2 requires a direct or indirect container, which I have not yet implemented
+* P2 does not give much additional privacy 
 
 Here is an initial idea of how this should work. __Please provide feedback__!!
 The ontologies are currently very likely used wrong, and other things may have already been decided elsewhere that I (bblfish) am not aware of.
-
-
-## Part A: Saving the Key
-
 
 ### 1 find workspace
 
