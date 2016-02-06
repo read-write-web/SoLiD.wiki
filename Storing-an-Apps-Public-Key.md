@@ -28,8 +28,8 @@ Later if the same application runs in a different browser it will then need to s
 There are a number of ways of doing this which are not exclusive:
 
 * P1: Publish the key in a public space (perhaps using a distributed hash table protocol)
-* P2: Create a Container for the application in the user's application space and save the key there
-* P3: Place the key in a specialised (In)direct Container that also adds the link from the webid to the key 
+* P2: Place the key in a specialised ([In](https://www.w3.org/TR/ldp/#ldpic)[direct](https://www.w3.org/TR/ldp/#ldpdc) Container that also adds the link from the webid to the key 
+* P3: Create a Container for the application in the user's application space and save the key there
 
 Below we consider some advantages and limitations of these options:
 
@@ -55,6 +55,8 @@ Questions:
 
 
 ## P2. Create a specialised (In)Direct Container
+
+See [Indirect](https://www.w3.org/TR/ldp/#ldpic) and [direct Container](https://www.w3.org/TR/ldp/#ldpdc) Container in LDP spec.
 
 An LDP (In)direct Container's allow have side effects such as allowing new relations to be added elsewhere.
 
