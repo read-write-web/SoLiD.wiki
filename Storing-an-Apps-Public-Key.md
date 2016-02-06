@@ -45,7 +45,7 @@ See [Indirect](https://www.w3.org/TR/ldp/#ldpic) and [direct Container](https://
 An LDP (In)direct Container's allow have side effects such as allowing new relations to be added elsewhere.
 It would look something like this:
 
-```
+```Turtle
 <> a ldp:IndirectContainer;
   ldp:membershipResource </card#me>;
   ldp:hasMemberRelation cert:key;
@@ -54,7 +54,7 @@ It would look something like this:
 
 By POSTing your public key there like this
 
-```
+```HTTP
 POST </keys/>
 Content-Type: text/turtle
 ...
