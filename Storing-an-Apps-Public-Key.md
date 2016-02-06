@@ -21,7 +21,13 @@ The application running in that browser will be able to remember its storage spa
 
 Later if the same application runs in a different browser it will then need to start the procedure from scratch to find that storage space LDPC used by the previous browser. It will also need to be able to add a new key for that browser, and be given the same rights there as the app running in the first browser. How should that work?
 
-# Protocol Sequence
+# Protocols
+
+There are a number of ways of doing this:
+
+1. Create a space for the application and save the key there
+ Pros: the key is closely linked to the 
+
 
 Here is an initial idea of how this should work. __Please provide feedback__!!
 The ontologies are currently very likely used wrong, and other things may have already been decided elsewhere that I (bblfish) am not aware of.
