@@ -88,6 +88,7 @@ Advantages:
    acl:accessTo <card> .
 ```
 
+(see [issue 53: wac:origin](https://github.com/solid/solid/issues/53))
 Whereas the `</key/>` LDPC would have the ACL, allowing any app to create new resources in it.
 
 ```Turtle
