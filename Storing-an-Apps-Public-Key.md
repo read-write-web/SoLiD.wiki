@@ -12,8 +12,8 @@ The application should perhaps also recognise if it has published a key in a dif
 There are a number of ways of doing this which are not exclusive:
 
 * [P1](#p1-publish-key-in-public-space): Publish the key in a public space (perhaps using a distributed hash table protocol)
-* [P2](#p2-create-a-specialised-indirect-container): Place the key in a specialised ([In](https://www.w3.org/TR/ldp/#ldpic)[direct](https://www.w3.org/TR/ldp/#ldpdc) Container that also adds the link from the webid to the key)
-* [P3](): Place the key in a Specialised Basic Container
+* [P2](#p2-create-a-specialised-indirect-container): Place the key in a specialised [(In)](https://www.w3.org/TR/ldp/#ldpic)[direct](https://www.w3.org/TR/ldp/#ldpdc) Container that also adds the link from the webid to the key
+* [P3](#p3-place-the-key-in-a-specialised-basic-container): Place the key in a Specialised Basic Container
 * [P4](#p4-saving-the-key-to-the-applications-space): Create a Container for the application in the user's application space and save the key there
 
 Below we consider some advantages and limitations of these options:
