@@ -110,7 +110,7 @@ Whereas the `</keys/>` LDPC would have the ACL, allowing any app to create new r
   * How are they set up? Presumably they can only be set up by an actor able to write to the resource that may have relations added to it...
 * @dmitrizagidulin [asked on gitter](https://gitter.im/solid/chat?at=56b61b38a44cf16b6de0359c): "how would one indicate from the `<card>` resource that it can be written to by other agents via the indirect container"? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource. (  That may require one to think of (In)Direct Containers as Actors, and give them rights in the ACL, but very specific rights that depend on their type. )
 
-# P3: Place the key in a Specialised Basic Container
+# P3. Place the key in a Specialised Basic Container
 
 This is similar to P2, but instead of having a Direct or Indirect Container we have a relation
 call it `solid:keyContainer` that points from the WebID to a container that contains only keys
@@ -174,7 +174,7 @@ As with P2 access to the container should be restricted to the webid owner.
 * The container may need to specify that it limits itself POSTS to specific public keys using something like [SHACL](https://www.w3.org/TR/2016/WD-shacl-20160128/)
 
 
-# P4: Saving the key to the application's space
+# P4. Saving the key to the application's space
 
 I start with this one because the two others have the following initial inconveniences:
 * P1 may require a public space to publish keys (though it could use the same relation as P2)
