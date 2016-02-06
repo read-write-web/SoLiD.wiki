@@ -3,25 +3,9 @@ Also see the links to [related issues](https://github.com/solid/solid/wiki/Stori
 
 # Use Case
 
-I have a simple foaf browser/editor app that can produce a public key using the JS WebSignature API and that can then be used to authenticate to the server using [Http-Signature](https://github.com/solid/solid-spec/issues/52) ((but this issue would be the same were I to use webid-rsa)). To test the HTTP-Signature authentication the public key must be saved in a public space.
+I have a simple foaf browser/editor app that can produce a public key using the JS WebSignature API and that can then be used to authenticate to the server using [Http-Signature](https://github.com/solid/solid-spec/issues/52) ((but this issue would be the same were I to use webid-rsa)). To test the HTTP-Signature authentication the public key should be saved in a publicly visible resource.
 
-There is a second optional requirement which is to tie the key to the WebID.
-
-This use case comes in two stages:
-
-### A. Save Key
-
-0. Create the public/private key in the browser using WebCrypto
-1. find the LDPC workspace (from the foaf profile) where each application can create its storage LDPC
-2. create  an LDPC there which it can control
-3. initially just place its public key in there so that it can authenticate as that app to that workspace
-4. Be able to set the ACLs there for the app, so that for example only apps from that origin when used by that user are able to change the key there.
-
-The application running in that browser will be able to remember its storage space by saving the key in IndexDB or LocalStorage.
-
-### B. Re-Discovery
-
-Later if the same application runs in a different browser it will then need to start the procedure from scratch to find that storage space LDPC used by the previous browser. It will also need to be able to add a new key for that browser, and be given the same rights there as the app running in the first browser. How should that work?
+The application should perhaps also recognise if it has published a key in a different browser and try to tie them together somehow. This may be done by tying the key to the WebID.
 
 # Protocols Options
 
@@ -114,7 +98,6 @@ Advantages:
 
 Considerations:
 * How does the application add the relation to the key from the WebID if it desires to do so? (Without the user giving the application the right to override all information in the profile?)
-
 
 # Protocol 3: Saving the key to the application's space
 
