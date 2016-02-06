@@ -106,7 +106,7 @@ Whereas the `</keys/>` LDPC would have the ACL, allowing any app to create new r
 * The container may need to specify that it limits itself to specific public keys perhaps using [SHACL: Shapes and Constraints Language](https://www.w3.org/TR/2016/WD-shacl-20160128/) as in P1
 * Use of (In)Direct containers is still quite new:
   * How are they set up? Presumably they can only be set up by an actor able to write to the resource that may have relations added to it...
-* how would one indicate from the `<card>` resource that it can be written to by other agents via the indirect container? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource. (  That may require one to think of (In)Direct Containers as Actors, and give them rights in the ACL, but very specific rights that depend on their type. )
+* @dmitrizagidulin [asked on gitter](https://gitter.im/solid/chat?at=56b61b38a44cf16b6de0359c): "how would one indicate from the `<card>` resource that it can be written to by other agents via the indirect container"? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource. (  That may require one to think of (In)Direct Containers as Actors, and give them rights in the ACL, but very specific rights that depend on their type. )
 
 
 # P3: Saving the key to the application's space
