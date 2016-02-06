@@ -108,6 +108,7 @@ Questions/Todo:
 * The container may need to specify that it limits itself to specific public keys perhaps using [SHACL: Shapes and Constraints Language](https://www.w3.org/TR/2016/WD-shacl-20160128/) as in P1
 * Use of (In)Direct containers is still quite new:
   * How are they set up? Presumably they can only be set up by an actor able to write to the resource that may have relations added to it...
+* how would one indicate of the `<card>` resource that it can be written to by other agents via the indirect container? That would be important for the owner of `<card>` to be able to remember when looking at it, or else he may forget this other way of adding information to the resource.
  
 
 ## P3: Publishing key in user's application container
