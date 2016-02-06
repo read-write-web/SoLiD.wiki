@@ -16,7 +16,6 @@ There are a number of ways of doing this which are not exclusive:
 * [P3](#p3-place-the-key-in-a-specialised-basic-container): Place the key in a Specialised Basic Container
 * [P4](#p4-saving-the-key-to-the-applications-space): Create a Container for the application in the user's application space and save the key there
 
-Below we consider some advantages and limitations of these options:
 
 # P1. Publish key in public space
 
