@@ -59,6 +59,34 @@ Questions:
 See [Indirect](https://www.w3.org/TR/ldp/#ldpic) and [direct Container](https://www.w3.org/TR/ldp/#ldpdc) Container in LDP spec.
 
 An LDP (In)direct Container's allow have side effects such as allowing new relations to be added elsewhere.
+It would look something like this:
+
+```
+<> a ldp:IndirectContainer;
+  ldp:membershipResource </card#me>;
+  ldp:hasMemberRelation cert:key;
+  ldp:insertedContentRelation foaf:primaryTopic.
+``` 
+
+By POSTing your public key there like this
+
+```
+POST </keys/>
+Content-Type: text/turtle
+...
+
+<> foaf:primaryTopic <#> .
+<#> a cert:RSAPublicKey;
+    cert:exponent 65537 ;
+    rdfs:comment "KeyChain OSX laptop";
+    cert:modulus "DAB9D1E941F6F85A0863169D0DB6328D1D4A15A71DFFE3D4F4D08752A52FB1454D7358E4A5ECF3501E3924BC0252F3004B0BB21A0D6B64CA053F0FBCB5A54EC93EBE2DC9B91E4C432B827884C4CC2AD8A102B46D2A2017BF45D9D4C88A564D420234484A1B2E446DBB4CD438E79C2466CE310F327773A779D24ED7B60A05A618B984757B946D67BA79F2E064E6AED38BD6559CE7FC9502720823D56DB1C034099367D7DB27B6BDAFDA8CC48347133F4A14675F675FB484CE32DF66C11A3638FA84D5BE69B1A6F238115DEF9B0F79BB25C0CB7E4A39459A0829B1FD35C0D1DBDD60F9C679D89415ED7EA41EB02FBC016FC0E792CB9698C9F4DB842CDAD5B5F5C9"^^xsd:hexBinary .              
+```
+
+It would create a new resource in the container and return the link for the resource, as with an ldp:BasicContainer, but it would also add to the `</card>` LDPR the following relation:
+
+```Turtle
+<#me> cert:key </keys/key20#> .
+```
 
 Advantages: 
 * very simple to use
