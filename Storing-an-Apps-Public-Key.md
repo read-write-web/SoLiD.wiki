@@ -157,6 +157,8 @@ CONSTRUCT {
 }
 ```
 
+(does this say what I mean?)
+
 As with P2 access to the container should be restricted to the webid owner.
 
 ## Advantages
@@ -190,10 +192,11 @@ Here the application needs to find the user's storage space or create it and sav
 
 ## Considerations:
 * How does the application add the relation to the key from the WebID if it desires to do so? (Without the user giving the application the right to override all information in the profile?)
-Here is an initial idea of how this should work. __Please provide feedback__!!
-The ontologies are currently very likely used wrong, and other things may have already been decided elsewhere that I (bblfish) am not aware of.
 
 ## Sequence
+
+Here is an initial idea of how this should work. __Please provide feedback__!!
+The ontologies are currently very likely used wrong, and other things may have already been decided elsewhere that I (bblfish) am not aware of.
 
 ### 1 find workspace
 
